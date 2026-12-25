@@ -251,6 +251,13 @@ describe('static files', () => {
 });
 
 describe('the Spirit House game', () => {
+  it('is linked from the side projects', () => {
+    for (const file of ['index.html', 'work/index.html']) {
+      const link = page(dist, file).querySelector('#side-projects a[href="/spirit-house"]');
+      expect(link?.text).toBe('Spirit House');
+    }
+  });
+
   const { rewrites } = JSON.parse(read(root, 'vercel.json'));
 
   it('is forwarded to its own project under the same path', () => {
