@@ -32,6 +32,10 @@ hidden, and the open content questions.
   `src/data/resume.ts`. Never hard-code name, URLs or socials in components.
 - **No invented facts.** Résumé dates, roles and bullets not supplied by Isabelle stay as
   clearly marked placeholders (see checklist below).
+- **`/spirit-house` is another project.** `vercel.json` forwards it to the game's own Vercel
+  project (`isabelleyim-spirit-house`, repository `ysa000/spirit-house`). Never add a page or a
+  `public/` folder with that name here: Vercel serves the site's own files first. The rule only
+  runs on Vercel, not in `pnpm dev`.
 - Plain CSS with design tokens in `src/styles/global.css`. No CSS framework, no UI
   framework runtime.
 - The old Next.js site (`ysa000/isabelle-yim`) is untouched and stays live until the
