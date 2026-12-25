@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/spirit-house/",
+      "destination": "https://isabelleyim-spirit-house.vercel.app/spirit-house"
+    },
+    {
+      "source": "/spirit-house/:path*",
+      "destination": "https://isabelleyim-spirit-house.vercel.app/spirit-house/:path*"
+    }
+  ]
+}

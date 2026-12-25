@@ -249,3 +249,26 @@ describe('static files', () => {
     expect(read(dist, 'robots.txt')).toContain('Sitemap: https://isabelleyim.com/sitemap-index.xml');
   });
 });
+
+describe('the Spirit House game', () => {
+  const { rewrites } = JSON.parse(read(root, 'vercel.json'));
+
+  it('is forwarded to its own project under the same path', () => {
+    expect(rewrites).toEqual([
+      // The second rule doesn't match the address with a slash at the end.
+      {
+        source: '/spirit-house/',
+        destination: 'https://isabelleyim-spirit-house.vercel.app/spirit-house',
+      },
+      {
+        source: '/spirit-house/:path*',
+        destination: 'https://isabelleyim-spirit-house.vercel.app/spirit-house/:path*',
+      },
+    ]);
+  });
+
+  it('is not hidden by a file of the site: Vercel serves those first', () => {
+    expect(existsSync(join(dist, 'spirit-house'))).toBe(false);
+    expect(existsSync(join(dist, 'spirit-house.html'))).toBe(false);
+  });
+});
