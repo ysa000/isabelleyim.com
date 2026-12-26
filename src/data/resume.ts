@@ -157,6 +157,16 @@ export const skillGroups: SkillGroup[] = [
 
 export const sideProjects: SideProject[] = [
   {
+    // Not in the September 2026 résumé: published on this site in December 2026.
+    name: 'Spirit House',
+    years: '2026',
+    stack: ['Vue 3', 'TypeScript', 'Pinia'],
+    description:
+      'A point-and-click puzzle game for the browser. In 1997, a woman moves into an old house. One room, two endings.',
+    // Served by the game's own Vercel project, see vercel.json.
+    url: '/spirit-house',
+  },
+  {
     name: 'Free Knit',
     years: '2021–2022',
     stack: ['Remix', 'TypeScript', 'Tailwind CSS'],
